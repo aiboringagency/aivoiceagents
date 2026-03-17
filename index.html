@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Boring Agency</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --blue:#5B21B6;
+    --blue-dark:#3b0764;
+    --blue-light:#f5f3ff;
+    --blue-mid:#ede9fe;
+    --ink:#0d1117;
+    --ink-mid:#374151;
+    --ink-light:#6b7280;
+    --ink-faint:#9ca3af;
+    --border:#e5e7eb;
+    --bg:#ffffff;
+    --bg-soft:#f9fafb;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:72px;}
+
+  /* ── BUTTONS ── */
+  .btn-primary{background:var(--blue);color:#fff;border:none;padding:13px 20px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;}
+  .btn-secondary{background:transparent;color:var(--blue);border:1.5px solid #C4B5FD;padding:13px 20px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;}
+
+  /* ── NAV ── */
+  nav{position:sticky;top:0;z-index:100;padding:0 20px;height:56px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(8px);}
+  .logo{font-size:14px;font-weight:700;letter-spacing:-0.3px;color:var(--ink);display:flex;align-items:center;gap:8px;position:relative;cursor:default;}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block;}
+  .logo-tooltip{display:none;}
+  .nav-links{display:none;}
+  .nav-mobile-cta{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px 16px;white-space:nowrap;width:auto;}
+
+  /* ── SECTION LABEL ── */
+  .section-label{font-size:11px;letter-spacing:1px;color:var(--blue);margin-bottom:10px;font-weight:700;text-transform:uppercase;}
+
+  /* ── HERO ── */
+  .hero{padding:36px 20px 44px;border-bottom:1px solid var(--border);background:linear-gradient(160deg,#fff 55%,var(--blue-light) 100%);overflow:hidden;}
+  .hero-inner{display:flex;flex-direction:column;gap:0;}
+  .hero-left{min-width:0;width:100%;}
+  .hero-right{display:none;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--blue-light);border:1px solid var(--blue-mid);color:var(--blue);font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;margin-bottom:16px;}
+  .hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;}
+  .hero h1{font-size:32px;font-weight:800;line-height:1.12;letter-spacing:-0.5px;color:var(--ink);overflow-wrap:break-word;word-break:break-word;max-width:100%;margin-bottom:0;}
+  .hero h1 em{color:var(--blue);font-style:normal;}
+  .hero>p,.hero-sub{font-size:15px;color:var(--ink-mid);line-height:1.75;margin-top:16px;margin-bottom:0;font-weight:400;}
+  .hero-btns{display:flex;flex-direction:column;gap:12px;margin-top:24px;margin-bottom:8px;}
+  .hero-btns a,.hero-btns button{width:100%;}
+  .hero-hint{font-size:12px;color:var(--ink-faint);margin-top:4px;display:flex;align-items:center;gap:6px;}
+  .hero-trust{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+  .hero-trust p{font-size:11px;color:var(--ink-faint);font-weight:500;}
+  .trust-avatars{display:flex;}
+  .trust-avatar{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-8px;background:var(--blue-mid);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--blue);}
+  .trust-avatar:first-child{margin-left:0;}
+
+  /* ── HEADLINE ANIMATION ── */
+  @keyframes wordUp{from{opacity:0;transform:translateY(28px);filter:blur(4px);}to{opacity:1;transform:translateY(0);filter:blur(0);}}
+  @keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes cursorBlink{0%,100%{opacity:1;}50%{opacity:0;}}
+  .hero h1 .word{display:inline-block;opacity:0;animation:wordUp 0.55s cubic-bezier(0.22,1,0.36,1) forwards;}
+  .hero h1 .line-break{display:block;height:0;}
+  .typewriter-wrap{display:inline;}
+  .typewriter-text{display:inline;}
+  .typewriter-cursor{display:inline-block;width:3px;height:0.85em;background:var(--blue);margin-left:2px;vertical-align:middle;border-radius:2px;animation:cursorBlink 0.8s step-end infinite;}
+  .hero-sub{opacity:0;animation:fadeSlideUp 0.6s ease forwards;animation-delay:1.3s;}
+  .hero-btns{opacity:0;animation:fadeSlideUp 0.6s ease forwards;animation-delay:1.55s;}
+  .hero-trust{opacity:0;animation:fadeSlideUp 0.5s ease forwards;animation-delay:1.75s;}
+
+  /* ── STATS BAR ── */
+  .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);background:#fff;}
+  .stats-bar-item{text-align:center;padding:14px 8px;border-bottom:none;}
+  .stats-bar-item{border-right:1px solid var(--border);}  .stats-bar-item:last-child{border-right:none;}
+
+  .stats-bar-num{font-size:18px;font-weight:800;color:var(--blue);letter-spacing:-0.5px;line-height:1;}
+  .stats-bar-label{font-size:10px;color:var(--ink-faint);margin-top:3px;font-weight:500;}
+
+  /* ── BANNER ── */
+  .banner-section{padding:14px 0;border-bottom:1px solid var(--border);overflow:hidden;background:var(--bg-soft);}
+  .banner-track{white-space:nowrap;overflow:hidden;}
+  .banner-inner{display:inline-block;animation:scroll 30s linear infinite;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  .banner-item{display:inline-block;font-size:12px;color:var(--ink-faint);font-weight:500;padding:0 20px;border-right:1px solid var(--border);}
+
+  /* ── PROBLEM ── */
+  .problem{padding:40px 20px;border-bottom:1px solid var(--border);}
+  #problem{position:relative;overflow:hidden;}
+  .problem-left h2{font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-0.5px;margin-bottom:20px;color:#fff;}
+  .stat-row{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .stat-row:first-of-type{border-top:1px solid rgba(255,255,255,0.08);}
+  .stat-num{font-size:28px;font-weight:800;color:#c4b5fd;line-height:1;min-width:60px;letter-spacing:-1px;}
+  .stat-text{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;padding-top:4px;}
+  .problem-right{padding-top:32px;}
+  .problem-quote{font-size:20px;font-weight:700;line-height:1.35;letter-spacing:-0.5px;color:#fff;margin-bottom:20px;}
+  .problem-quote em{color:#a78bfa;font-style:normal;}
+  .not-anymore{padding:16px 22px;background:var(--blue);border-radius:10px;display:inline-block;}
+  .not-anymore p{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1;}
+
+  /* ── SOLUTION ── */
+  .solution{padding:40px 20px;border-bottom:1px solid var(--border);background:var(--bg-soft);}
+  .solution h2{font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.25;letter-spacing:-0.5px;}
+  .solution-inner>div>p{font-size:14px;color:var(--ink-mid);line-height:1.75;margin-bottom:20px;}
+  .solution-cta{display:flex;flex-direction:column;gap:10px;}
+  .solution-cta a,.solution-cta button{width:100%;justify-content:center;text-align:center;}
+  .feature-list{display:flex;flex-direction:column;gap:10px;margin-top:28px;}
+  .feature-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:#fff;border:1px solid var(--border);border-radius:10px;}
+  .feature-icon{width:34px;height:34px;border-radius:8px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+  .feature-title{font-size:13px;font-weight:600;margin-bottom:2px;color:var(--ink);}
+  .feature-desc{font-size:12px;color:var(--ink-light);line-height:1.5;}
+
+  /* ── HOW IT WORKS ── */
+  .howitworks{padding:40px 20px;border-bottom:1px solid var(--border);background:var(--bg-soft);}
+  .howitworks-intro{text-align:center;margin-bottom:36px;}
+  .howitworks-intro h2{font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;}
+  .howitworks-intro p{font-size:14px;color:var(--ink-mid);}
+  .hiw-step{display:flex;flex-direction:column;gap:24px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--border);}
+  .hiw-step:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+  .hiw-step.reverse{flex-direction:column;}
+  .hiw-left{}
+  .hiw-step-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-light);border:1px solid var(--blue-mid);padding:5px 14px;border-radius:100px;margin-bottom:16px;}
+  .hiw-step-num{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+  .hiw-title{font-size:20px;font-weight:700;letter-spacing:-0.5px;margin-bottom:10px;color:var(--ink);}
+  .hiw-desc{font-size:14px;color:var(--ink-mid);line-height:1.75;margin-bottom:18px;}
+  .hiw-bullets{display:flex;flex-direction:column;gap:10px;}
+  .hiw-bullet{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-mid);}
+  .hiw-bullet-dot{width:20px;height:20px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;}
+  .hiw-right{display:flex;justify-content:center;align-items:center;overflow:hidden;}
+  .hiw-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;width:100%;max-width:100%;box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+  .hiw-card-header{font-size:11px;font-weight:600;color:var(--ink-faint);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .hiw-card-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;}
+  .hiw-form-row{margin-bottom:10px;}
+  .hiw-form-label{font-size:10px;font-weight:600;color:var(--ink-faint);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+  .hiw-form-input{background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--ink);width:100%;overflow:hidden;white-space:nowrap;}
+  .hiw-form-input.typing::after{content:"|";animation:blink 0.7s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  .hiw-builder{background:#0d1117;border-radius:12px;padding:14px;font-family:monospace;font-size:11px;line-height:1.8;color:#e6edf3;overflow:hidden;}
+  .hiw-builder-line{opacity:0;transform:translateX(-8px);transition:opacity 0.3s,transform 0.3s;}
+  .hiw-builder-line.visible{opacity:1;transform:translateX(0);}
+  .hiw-builder .kw{color:#ff7b72;} .hiw-builder .str{color:#a5d6ff;} .hiw-builder .fn{color:#d2a8ff;} .hiw-builder .cm{color:#8b949e;}
+  .hiw-approve{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:12px;font-weight:600;color:#16a34a;opacity:0;transition:opacity 0.4s;}
+  .hiw-approve.show{opacity:1;}
+  .hiw-live-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .hiw-live-badge{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#22c55e;background:#f0fdf4;padding:4px 10px;border-radius:100px;}
+  .hiw-live-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.2s infinite;}
+  .hiw-call-item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg-soft);border-radius:10px;margin-bottom:8px;opacity:0;transform:translateY(6px);transition:opacity 0.3s,transform 0.3s;}
+  .hiw-call-item.visible{opacity:1;transform:translateY(0);}
+  .hiw-call-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+  .hiw-call-name{font-size:12px;font-weight:600;color:var(--ink);}
+  .hiw-call-status{font-size:10px;color:var(--ink-faint);}
+  .hiw-call-check{margin-left:auto;font-size:16px;}
+  .hiw-dashboard{display:flex;flex-direction:column;gap:8px;}
+  .hiw-dash-stat{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:var(--bg-soft);}
+  .hiw-dash-label{font-size:12px;color:var(--ink-mid);}
+  .hiw-dash-val{font-size:16px;font-weight:800;color:var(--blue);letter-spacing:-0.5px;}
+  .hiw-dash-val.green{color:#22c55e;} .hiw-dash-val.red{color:#ef4444;}
+  .hiw-deal{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;margin-top:4px;opacity:0;transition:opacity 0.4s;}
+  .hiw-deal.show{opacity:1;}
+  .hiw-deal-icon{font-size:18px;} .hiw-deal-text{font-size:12px;font-weight:600;color:#16a34a;} .hiw-deal-sub{font-size:11px;color:#86efac;}
+
+  /* ── CASE STUDY ── */
+  .casestudy{padding:40px 20px;border-bottom:1px solid var(--border);background:#fff;}
+  .cs-intro{text-align:center;margin-bottom:28px;}
+  .cs-intro h2{font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px;}
+  .cs-intro p{font-size:14px;color:var(--ink-mid);}
+  .cs-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+  .cs-card-left{padding:24px 20px;display:flex;flex-direction:column;}
+  .cs-card-right{display:none;}
+  .cs-industry-badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-light);border:1px solid var(--blue-mid);color:var(--blue);font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;margin-bottom:18px;}
+  .cs-quote-mark{font-size:36px;color:var(--blue);line-height:0.8;margin-bottom:12px;font-family:Georgia,serif;}
+  .cs-quote-text{font-size:15px;font-weight:500;line-height:1.7;color:var(--ink);margin-bottom:18px;}
+  .cs-author-name{font-size:13px;font-weight:700;color:var(--ink);}
+  .cs-author-role{font-size:12px;color:var(--ink-faint);}
+  .cs-mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid var(--border);padding-top:16px;}
+  .cs-mini-stat{padding:12px;border-right:1px solid var(--border);}
+  .cs-mini-stat:nth-child(even){border-right:none;}
+  .cs-mini-stat:nth-child(3),.cs-mini-stat:nth-child(4){border-top:1px solid var(--border);}
+  .cs-mini-num{font-size:24px;font-weight:800;color:var(--blue);letter-spacing:-1px;line-height:1;}
+  .cs-mini-label{font-size:11px;color:var(--ink-faint);margin-top:2px;}
+  .cs-carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;}
+  .cs-carousel-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .cs-carousel-dots{display:flex;gap:8px;align-items:center;}
+  .cs-carousel-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;}
+  .cs-carousel-dot.active{background:var(--blue);width:20px;border-radius:4px;}
+  .cs-slide{display:none;}
+  .cs-slide.active{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .cs-proof-banner{display:none;}
+
+  /* ── PRICING ── */
+  .pricing{padding:40px 20px;border-bottom:1px solid var(--border);background:var(--bg-soft);}
+  .pricing-header{margin-bottom:24px;}
+  .pricing-header h2{font-size:22px;font-weight:700;letter-spacing:-0.5px;line-height:1.25;margin-bottom:6px;}
+  .pricing-header p{font-size:14px;color:var(--ink-light);}
+  .plans{display:flex;flex-direction:column;gap:16px;}
+  .plan{padding:24px;border:1px solid var(--border);border-radius:12px;background:#fff;position:relative;}
+  .plan.popular{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);}
+  .popular-badge{position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:10px;letter-spacing:0.5px;padding:3px 12px;font-weight:700;text-transform:uppercase;border-radius:100px;}
+  .plan-name{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .plan-desc{font-size:12px;color:var(--ink-light);margin-bottom:8px;}
+  .plan-tech{display:inline-block;font-size:10px;font-weight:600;color:var(--blue);background:var(--blue-light);border:1px solid var(--blue-mid);padding:3px 10px;border-radius:100px;margin-bottom:14px;}
+  .plan-tech-custom{color:#7c3aed;background:#f5f3ff;border-color:#ddd6fe;}
+  .plan-price{font-size:44px;font-weight:800;line-height:1;margin-bottom:4px;letter-spacing:-2px;}
+  .plan-price span{font-size:13px;font-weight:400;color:var(--ink-light);}
+  .plan-setup{font-size:12px;color:var(--ink-faint);margin-bottom:16px;}
+  .plan-divider{height:1px;background:var(--border);margin-bottom:16px;}
+  .plan-features{margin-bottom:20px;}
+  .plan-feature{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);}
+  .plan-feature:last-child{border-bottom:none;}
+  .plan-feature-label{font-size:13px;color:var(--ink-light);}
+  .plan-feature-val{font-size:13px;font-weight:600;}
+  .plan-cta{width:100%;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;border-radius:8px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .plan-cta.filled{background:var(--blue);color:#fff;border:none;}
+  .plan-cta.outline{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+
+  /* ── PROOF ── */
+  .proof{padding:40px 20px;border-bottom:1px solid var(--border);}
+  .proof h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3;letter-spacing:-0.5px;}
+  .proof p{font-size:14px;color:var(--ink-light);line-height:1.8;}
+  .demo-box{border:1px solid var(--border);padding:20px;border-radius:12px;text-align:center;background:var(--bg-soft);margin-top:24px;}
+  .demo-inner{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:12px;}
+  .demo-icon{font-size:28px;margin-bottom:8px;}
+  .demo-inner p{font-size:13px;color:var(--ink-light);font-weight:500;}
+  .demo-btn{background:var(--blue);color:#fff;border:none;padding:13px 32px;font-size:14px;font-weight:600;cursor:pointer;width:100%;margin-top:12px;font-family:'Inter',sans-serif;border-radius:8px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .demo-note{font-size:11px;color:var(--ink-faint);}
+
+  /* ── FINAL CTA ── */
+  .final-cta{padding:48px 20px;text-align:center;border-bottom:1px solid var(--border);background:var(--blue);}
+  .final-cta h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:8px;letter-spacing:-1px;color:#fff;}
+  .final-cta h2.faded{color:rgba(255,255,255,0.22);margin-bottom:28px;}
+  .final-btns{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:4px;}
+  .final-btns a,.final-btns button{width:100%;max-width:320px;justify-content:center;}
+  .btn-white{background:#fff;color:var(--blue);border:none;padding:13px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.35);padding:13px 28px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;border-radius:8px;}
+
+  /* ── FOOTER ── */
+  footer{padding:28px 20px;display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--border);text-align:center;}
+  .footer-brand p:first-child{font-size:14px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:6px;justify-content:center;}
+  .footer-brand p:last-child{font-size:12px;color:var(--ink-faint);}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+  .footer-links a{font-size:12px;color:var(--ink-light);text-decoration:none;font-weight:500;}
+  .footer-tagline{font-size:11px;color:var(--ink-faint);font-weight:500;text-align:center;}
+
+  /* ── FLOATING WIDGET ── */
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:0;}}
+
+  /* ── AI DEMO ANIMATION ── */
+  .ai-demo-wrap{position:relative;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .ai-demo-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;width:100%;box-shadow:0 4px 20px rgba(0,0,0,0.06);height:240px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+  .ai-step{display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;}
+  .ai-step.hidden{display:none;}
+  .ai-step-header{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-light);}
+  .ai-step-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);}
+  .ai-step-dot.pulsing{animation:pulse 1.2s infinite;}
+  .ai-step-dot.green{background:#22c55e;}
+  .ai-timer{margin-left:auto;font-size:11px;color:var(--ink-faint);font-weight:500;}
+  .ai-caller{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bg-soft);border-radius:12px;}
+  .ai-caller-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+  .ai-caller-name{font-size:14px;font-weight:700;color:var(--ink);}
+  .ai-caller-num{font-size:11px;color:var(--ink-faint);margin-top:2px;}
+  .ai-caller-ring{margin-left:auto;font-size:20px;animation:ringShake 0.5s infinite;}
+  @keyframes ringShake{0%,100%{transform:rotate(-10deg);}50%{transform:rotate(10deg);}}
+  .ai-pickup-bar{background:var(--bg-soft);border-radius:8px;padding:10px 14px;font-size:11px;color:var(--ink-faint);position:relative;overflow:hidden;}
+  .ai-pickup-fill{position:absolute;inset:0;background:var(--blue-light);transform:scaleX(0);transform-origin:left;transition:transform 1.5s ease;border-radius:8px;}
+  .ai-wave-row{display:flex;align-items:center;gap:4px;height:36px;justify-content:center;padding:0 8px;}
+  .ai-wave-bar{width:4px;border-radius:2px;background:var(--blue);animation:wavePulse 0.8s infinite ease-in-out;}
+  .ai-wave-bar:nth-child(1){height:10px;animation-delay:0s;} .ai-wave-bar:nth-child(2){height:20px;animation-delay:0.1s;} .ai-wave-bar:nth-child(3){height:28px;animation-delay:0.2s;} .ai-wave-bar:nth-child(4){height:36px;animation-delay:0.3s;} .ai-wave-bar:nth-child(5){height:28px;animation-delay:0.4s;} .ai-wave-bar:nth-child(6){height:20px;animation-delay:0.3s;} .ai-wave-bar:nth-child(7){height:28px;animation-delay:0.2s;} .ai-wave-bar:nth-child(8){height:18px;animation-delay:0.1s;} .ai-wave-bar:nth-child(9){height:10px;animation-delay:0s;}
+  @keyframes wavePulse{0%,100%{transform:scaleY(0.4);opacity:0.5;}50%{transform:scaleY(1);opacity:1;}}
+  .ai-messages{display:flex;flex-direction:column;gap:8px;height:110px;overflow:hidden;flex-shrink:0;}
+  .ai-msg{padding:9px 13px;border-radius:10px;font-size:12px;line-height:1.5;max-width:85%;}
+  .ai-msg.agent{background:var(--blue-light);color:var(--ink);border-radius:4px 10px 10px 10px;align-self:flex-start;}
+  .ai-msg.user{background:var(--blue);color:#fff;border-radius:10px 4px 10px 10px;align-self:flex-end;}
+  .ai-msg{opacity:0;transform:translateY(6px);transition:opacity 0.3s,transform 0.3s;}
+  .ai-msg.visible{opacity:1;transform:translateY(0);}
+  .ai-lead-card{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .ai-lead-row{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);font-size:12px;}
+  .ai-lead-row:last-child{border-bottom:none;}
+  .ai-lead-label{color:var(--ink-faint);}
+  .ai-lead-val{font-weight:600;color:var(--ink);}
+  .ai-lead-val.urgent{color:#ef4444;background:#fef2f2;padding:2px 8px;border-radius:100px;font-size:11px;}
+  .ai-notif{position:absolute;top:-14px;right:-8px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,0.1);opacity:0;transform:translateY(-8px);transition:opacity 0.4s,transform 0.4s;z-index:10;white-space:nowrap;}
+  .ai-notif.show{opacity:1;transform:translateY(0);}
+  .ai-notif-icon{font-size:18px;} .ai-notif-title{font-size:12px;font-weight:700;color:var(--ink);} .ai-notif-sub{font-size:11px;color:var(--ink-faint);margin-top:1px;}
+  .ai-stat-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:100px;padding:8px 16px;font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+  .ai-stat-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.5s infinite;}
+
+  /* ── PHONE MOCKUP (hidden mobile, shown desktop) ── */
+  .phone-wrap{position:relative;display:flex;justify-content:center;align-items:center;overflow:visible;}
+  .phone{width:240px;background:#0d1117;border-radius:40px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,0.2),0 0 0 1px rgba(255,255,255,0.08);position:relative;overflow:hidden;}
+  .phone-notch{width:80px;height:24px;background:#0d1117;border-radius:0 0 16px 16px;margin:0 auto 8px;position:relative;z-index:2;}
+  .phone-screen{background:#fff;border-radius:28px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;}
+  .phone-status{background:#0d1117;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .phone-time{color:#fff;font-size:11px;font-weight:600;} .phone-icons{color:#fff;font-size:10px;}
+  .phone-call-screen{background:linear-gradient(180deg,#130a2e 0%,#1a0a3e 100%);flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 16px 20px;}
+  .phone-call-label{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+  .phone-call-avatar{width:72px;height:72px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;}
+  .phone-call-name{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .phone-call-status{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:20px;display:flex;align-items:center;gap:6px;}
+  .phone-wave{display:flex;align-items:center;gap:3px;height:32px;margin-bottom:20px;}
+  .phone-wave-bar{width:3px;background:rgba(91,33,182,0.8);border-radius:2px;animation:wavePulse 1s infinite ease-in-out;}
+  .phone-wave-bar:nth-child(1){animation-delay:0s;height:10px;} .phone-wave-bar:nth-child(2){animation-delay:0.1s;height:20px;} .phone-wave-bar:nth-child(3){animation-delay:0.2s;height:28px;} .phone-wave-bar:nth-child(4){animation-delay:0.3s;height:22px;} .phone-wave-bar:nth-child(5){animation-delay:0.4s;height:32px;} .phone-wave-bar:nth-child(6){animation-delay:0.5s;height:22px;} .phone-wave-bar:nth-child(7){animation-delay:0.4s;height:28px;} .phone-wave-bar:nth-child(8){animation-delay:0.3s;height:20px;} .phone-wave-bar:nth-child(9){animation-delay:0.2s;height:10px;}
+  .phone-transcript{background:rgba(255,255,255,0.06);border-radius:12px;padding:10px 14px;width:100%;margin-bottom:16px;}
+  .phone-transcript-text{font-size:10px;color:rgba(255,255,255,0.7);line-height:1.6;text-align:center;}
+  .phone-transcript-text em{color:#fff;font-style:normal;font-weight:600;}
+  .phone-actions{display:flex;gap:20px;justify-content:center;}
+  .phone-action{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+  .phone-action.mute{background:rgba(255,255,255,0.1);} .phone-action.end{background:#ef4444;} .phone-action.speaker{background:rgba(255,255,255,0.1);}
+  .phone-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:10;background:#22c55e;color:#fff;font-size:10px;font-weight:700;padding:6px 14px;border-radius:100px;white-space:nowrap;box-shadow:0 2px 12px rgba(34,197,94,0.5);display:flex;align-items:center;gap:6px;}
+  .phone-badge-dot{width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;animation:pulse 1.5s infinite;}
+  .phone-stat-card{position:absolute;bottom:-16px;left:-24px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);display:flex;align-items:center;gap:10px;}
+  .phone-stat-icon{font-size:20px;} .phone-stat-num{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.5px;} .phone-stat-label{font-size:10px;color:#6b7280;}
+
+  /* ── CONSENT BANNER ── */
+  #consent-banner{flex-direction:column;gap:12px;padding:16px 20px;}
+  #consent-banner button{width:100%;}
+
+  /* ── PROBLEM GRID ── */
+  .problem-grid{display:flex;flex-direction:column;}
+  .problem-col{padding:36px 20px;display:flex;flex-direction:column;justify-content:center;}
+  .problem-col:first-child{border-bottom:1px solid rgba(255,255,255,0.07);}
+
+  /* ── HOW IT WORKS OWNER GRID ── */
+  .hiw-owner-grid{display:flex;flex-direction:column;gap:32px;max-width:1100px;margin:0 auto;}
+  #hiw-owner-demo{height:380px;overflow:hidden;}
+
+  /* ══════════════════════════════════════
+     DESKTOP OVERRIDES — min-width: 768px
+  ══════════════════════════════════════ */
+  @media(min-width:768px){
+    body{padding-bottom:0;}
+
+    /* NAV */
+    nav{padding:0 64px;height:64px;}
+    .logo{font-size:15px;}
+    .logo-tooltip{position:absolute;top:32px;left:0;background:var(--ink);color:#fff;font-size:11px;font-weight:500;padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;z-index:200;display:block;}
+    .logo-tooltip::before{content:"";position:absolute;top:-5px;left:14px;width:10px;height:10px;background:var(--ink);transform:rotate(45deg);border-radius:2px;}
+    .logo:hover .logo-tooltip{opacity:1;}
+    .nav-links{display:flex;gap:8px;align-items:center;}
+    .nav-links a{color:var(--ink-light);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px;}
+    .btn-primary{width:auto;padding:9px 20px;font-size:13px;}
+    .btn-secondary{width:auto;padding:9px 20px;font-size:13px;}
+    .nav-mobile-cta{display:none!important;}
+
+    /* HERO */
+    .hero{padding:100px 64px;}
+    .hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .hero-right{display:flex;justify-content:center;align-items:center;position:relative;}
+    .hero h1{font-size:clamp(40px,5vw,68px);letter-spacing:-2px;line-height:1.05;}
+    .hero>p,.hero-sub{font-size:17px;margin-top:32px;margin-bottom:36px;max-width:500px;}
+    .hero-eyebrow{font-size:12px;margin-bottom:28px;}
+    .hero-btns{flex-direction:row;gap:12px;margin-top:32px;margin-bottom:10px;}
+    .hero-btns a,.hero-btns button{width:auto;padding:12px 24px;font-size:14px;}
+    .hero-btns .btn-secondary{border:1px solid var(--border);color:var(--ink);}
+    .hero-trust{border-top:none;padding-top:0;margin-top:0;}
+
+    /* STATS BAR */
+    .stats-bar{display:flex;padding:28px 64px;justify-content:center;}
+    .stats-bar-item{flex:1;max-width:220px;padding:0 32px;border-right:1px solid var(--border);border-bottom:none;}
+    .stats-bar-item{border-right:1px solid var(--border);}  .stats-bar-item:last-child{border-right:none;}
+  
+    .stats-bar-item:last-child{border-right:none;}
+    .stats-bar-num{font-size:32px;}
+    .stats-bar-label{font-size:12px;}
+
+    /* PROBLEM */
+    .problem{padding:80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+    .problem-left h2{font-size:clamp(24px,3vw,34px);margin-bottom:32px;}
+    .stat-num{font-size:42px;min-width:90px;}
+    .stat-row{padding:20px 0;}
+    .stat-text{font-size:14px;}
+    .problem-right{padding-top:48px;}
+    .problem-quote{font-size:clamp(22px,2.5vw,30px);margin-bottom:28px;}
+    .not-anymore p{font-size:26px;}
+
+    /* SOLUTION */
+    .solution{padding:80px 64px;}
+    .solution-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .solution h2{font-size:clamp(24px,3vw,34px);}
+    .solution-inner>div>p{font-size:15px;max-width:460px;margin-bottom:28px;}
+    .solution-cta{flex-direction:row;gap:12px;}
+    .solution-cta a,.solution-cta button{width:auto;}
+    .feature-list{margin-top:0;}
+
+    /* HOW IT WORKS */
+    .howitworks{padding:80px 64px;}
+    .howitworks-intro{margin-bottom:64px;}
+    .howitworks-intro h2{font-size:clamp(24px,3vw,34px);}
+    .howitworks-intro p{font-size:15px;}
+    .hiw-step{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:80px;padding-bottom:80px;}
+    .hiw-step.reverse{direction:rtl;}
+    .hiw-step.reverse>*{direction:ltr;}
+    .hiw-right{order:0;}
+    .hiw-card{max-width:360px;}
+    .hiw-title{font-size:clamp(20px,2.5vw,28px);}
+    .hiw-desc{font-size:15px;}
+
+    /* CASE STUDY */
+    .casestudy{padding:80px 64px;}
+    .cs-intro{margin-bottom:56px;}
+    .cs-intro h2{font-size:clamp(24px,3vw,36px);}
+    .cs-intro p{font-size:15px;}
+    .cs-card{display:grid;grid-template-columns:1fr 1fr;flex-direction:unset;}
+    .cs-card-left{padding:40px 48px;}
+    .cs-card-right{display:flex;align-items:center;justify-content:center;padding:40px;min-height:360px;position:relative;overflow:hidden;}
+    .cs-slide.active{display:grid;grid-template-columns:1fr 1fr;flex-direction:unset;}
+    .cs-mini-stats{grid-template-columns:repeat(3,1fr);}
+    .cs-mini-stat{border-top:none!important;}
+    .cs-mini-stat:nth-child(even){border-right:1px solid var(--border);}
+    .cs-mini-num{font-size:28px;}
+    .cs-proof-banner{display:block;}
+
+    /* PRICING */
+    .pricing{padding:80px 64px;}
+    .pricing-header h2{font-size:clamp(24px,3vw,34px);}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex-direction:unset;}
+    .plan{padding:28px;}
+    .plan:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,0.1);}
+    .plan-price{font-size:48px;}
+
+    /* PROOF */
+    .proof{padding:80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .proof h2{font-size:clamp(22px,2.5vw,32px);}
+    .demo-box{margin-top:0;}
+
+    /* FINAL CTA */
+    .final-cta{padding:80px 64px;}
+    .final-cta h2{font-size:clamp(30px,5vw,52px);letter-spacing:-1.5px;}
+    .final-btns{flex-direction:row;justify-content:center;}
+    .final-btns a,.final-btns button{width:auto;}
+
+    /* PROBLEM GRID */
+    .problem-grid{display:grid;grid-template-columns:1fr 1fr;min-height:560px;}
+    .problem-col{padding:80px 56px;}
+    .problem-col:first-child{border-bottom:none;border-right:1px solid rgba(255,255,255,0.07);}
+    .hiw-owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+    #hiw-owner-demo{height:480px;}
+
+    /* FOOTER */
+    footer{padding:28px 64px;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;}
+    .footer-brand p:first-child{justify-content:flex-start;}
+    .footer-links{gap:24px;}
+    .footer-tagline{text-align:right;}
+
+    /* FLOAT WIDGET */
+
+    /* CONSENT BANNER */
+    #consent-banner{flex-direction:row;gap:16px;padding:16px 24px;}
+    #consent-banner button{width:auto;}
+  }
+</style>
+</head>
+<body>
+<!-- Terms & Privacy Consent Banner -->
+<div id="consent-banner" style="position:fixed;bottom:0;left:0;right:0;background:#1F2937;color:#F9FAFB;padding:16px 24px;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 -4px 20px rgba(0,0,0,0.3);">
+  <p style="margin:0;font-size:13px;line-height:1.6;color:#D1D5DB;flex:1;min-width:220px;">
+    By using this website, you agree to our 
+    <a href="#" onclick="showPage('terms');closeConsent();return false;" style="color:#A78BFA;text-decoration:underline;">Terms of Service</a> 
+    and 
+    <a href="#" onclick="showPage('privacy');closeConsent();return false;" style="color:#A78BFA;text-decoration:underline;">Privacy Policy</a>.
+  </p>
+  <button onclick="closeConsent()" style="background:#5B21B6;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;">Got it</button>
+</div>
+<script>
+  function closeConsent() {
+    var b = document.getElementById('consent-banner');
+    if (b) { b.style.display = 'none'; try { localStorage.setItem('tba_consent','1'); } catch(e){} }
+  }
+  (function() {
+    try { if (localStorage.getItem('tba_consent') === '1') { document.getElementById('consent-banner').style.display = 'none'; } } catch(e) {}
+  })();
+</script>
+
+
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="logo-dot"></span>The Boring Agency<span class="logo-tooltip">We know. Great name.</span></div>
+  <div class="nav-links">
+    <a href="#solution">Solution</a>
+    <a href="#proof">Results</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://cal.com/boring-agency" target="_blank" class="btn-secondary" style="text-decoration:none;">Book a Demo</a>
+    <a href="tel:+19896933770" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">📞 &nbsp;Hear it live</a>
+  </div>
+  <a href="tel:+19896933770" class="nav-mobile-cta btn-primary" style="text-decoration:none;display:none;align-items:center;gap:6px;font-size:13px;padding:8px 16px;white-space:nowrap;">📞 &nbsp;Call demo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span></span>AI Partners for Local Business</div>
+      <h1>Your AI partner.<br>Always working.<br><em>So you don't have to.</em></h1>
+      <p>We build and manage an AI partner for your business — one that talks to customers, qualifies leads, and keeps you in the loop. While you focus on the work. Every business needs a partner. Meet yours.</p>
+      <div class="hero-btns">
+        <a href="tel:+19896933770" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">📞 &nbsp;Hear it live</a>
+        <a href="https://cal.com/boring-agency" target="_blank" class="btn-secondary" style="text-decoration:none;">Book a Demo</a>
+      </div>
+      <p style="font-size:12px;color:var(--ink-faint);margin-top:12px;margin-bottom:28px;display:flex;align-items:center;gap:6px;">
+        <span style="color:#4ade80;">●</span> Calls our live demo agent. Takes 2 minutes.
+      </p>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <div class="trust-avatar">D</div>
+          <div class="trust-avatar">M</div>
+          <div class="trust-avatar">R</div>
+          <div class="trust-avatar">+</div>
+        </div>
+        <p>Built for growing businesses worldwide</p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="ai-demo-wrap">
+        <!-- Main UI Card -->
+        <div class="ai-demo-card" id="ai-demo-card">
+
+          <!-- Step 1: Incoming Call -->
+          <div class="ai-step" id="step-incoming">
+            <div class="ai-step-header">
+              <div class="ai-step-dot pulsing"></div>
+              <span>Incoming call</span>
+            </div>
+            <div class="ai-caller">
+              <div class="ai-caller-avatar">JM</div>
+              <div>
+                <p class="ai-caller-name">John Miller</p>
+                <p class="ai-caller-num">+1 (989) 693-3770</p>
+              </div>
+              <div class="ai-caller-ring">&#x1F4F1;</div>
+            </div>
+            <div class="ai-pickup-bar">
+              <div class="ai-pickup-fill" id="pickup-fill"></div>
+              <span>AI Partner answering...</span>
+            </div>
+          </div>
+
+          <!-- Step 2: Conversation -->
+          <div class="ai-step hidden" id="step-convo">
+            <div class="ai-step-header">
+              <div class="ai-step-dot green"></div>
+              <span>Live conversation</span>
+              <span class="ai-timer" id="ai-timer">0:00</span>
+            </div>
+            <div class="ai-wave-row">
+              <div class="ai-wave-bar"></div><div class="ai-wave-bar"></div><div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div><div class="ai-wave-bar"></div><div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div><div class="ai-wave-bar"></div><div class="ai-wave-bar"></div>
+            </div>
+            <div class="ai-messages" id="ai-messages"></div>
+          </div>
+
+          <!-- Step 3: Lead Captured -->
+          <div class="ai-step hidden" id="step-lead">
+            <div class="ai-step-header">
+              <div class="ai-step-dot green"></div>
+              <span>Lead captured</span>
+            </div>
+            <div class="ai-lead-card">
+              <div class="ai-lead-row"><span class="ai-lead-label">Name</span><span class="ai-lead-val">John Miller</span></div>
+              <div class="ai-lead-row"><span class="ai-lead-label">Phone</span><span class="ai-lead-val">+1 (989) 693-3770</span></div>
+              <div class="ai-lead-row"><span class="ai-lead-label">Service</span><span class="ai-lead-val">AC Repair</span></div>
+              <div class="ai-lead-row"><span class="ai-lead-label">Urgency</span><span class="ai-lead-val urgent">Same day</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Floating notification -->
+        <div class="ai-notif" id="ai-notif" style="position:absolute;top:-14px;right:-8px;opacity:0;transform:translateY(-8px);transition:opacity 0.4s,transform 0.4s;z-index:10;white-space:nowrap;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+          <div class="ai-notif-icon">&#x1F514;</div>
+          <div>
+            <p class="ai-notif-title">New lead qualified</p>
+            <p class="ai-notif-sub">John Miller &bull; AC Repair &bull; Same day</p>
+          </div>
+        </div>
+
+        <!-- Bottom stat pill -->
+        <div class="ai-stat-pill">
+          <span class="ai-stat-dot"></span>
+          <span id="hero-call-count">1,680+</span> calls handled this month
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+
+<!-- STATS BAR -->
+<div class="stats-bar" id="stats-bar">
+  <div class="stats-bar-item">
+    <p class="stats-bar-num" id="stat-calls">1,680+</p>
+    <p class="stats-bar-label">Calls answered</p>
+  </div>
+  <div class="stats-bar-item">
+    <p class="stats-bar-num" id="stat-leads">900+</p>
+    <p class="stats-bar-label">Leads qualified</p>
+  </div>
+  <div class="stats-bar-item">
+    <p class="stats-bar-num" id="stat-revenue">$250K+</p>
+    <p class="stats-bar-label">Revenue generated</p>
+  </div>
+  <div class="stats-bar-item">
+    <p class="stats-bar-num" id="stat-missed">0</p>
+    <p class="stats-bar-label">Calls missed</p>
+  </div>
+</div>
+<section class="banner-section">
+  <div class="banner-track">
+    <div class="banner-inner">
+      <span class="banner-item">Dental Clinics</span><span class="banner-item">HVAC</span><span class="banner-item">Plumbing</span><span class="banner-item">Pest Control</span><span class="banner-item">Landscaping</span><span class="banner-item">Auto Detailing</span><span class="banner-item">Roofing</span><span class="banner-item">Electricians</span><span class="banner-item">Real Estate</span><span class="banner-item">Law Firms</span><span class="banner-item">Salons & Spas</span><span class="banner-item">Physiotherapy</span><span class="banner-item">Veterinary Clinics</span><span class="banner-item">Home Cleaning</span><span class="banner-item">Auto Repair</span><span class="banner-item">Insurance Agencies</span><span class="banner-item">Dental Clinics</span><span class="banner-item">HVAC</span><span class="banner-item">Plumbing</span><span class="banner-item">Pest Control</span><span class="banner-item">Landscaping</span><span class="banner-item">Auto Detailing</span><span class="banner-item">Roofing</span><span class="banner-item">Electricians</span><span class="banner-item">Real Estate</span><span class="banner-item">Law Firms</span><span class="banner-item">Salons & Spas</span><span class="banner-item">Physiotherapy</span><span class="banner-item">Veterinary Clinics</span><span class="banner-item">Home Cleaning</span><span class="banner-item">Auto Repair</span><span class="banner-item">Insurance Agencies</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM + SOLUTION -->
+<section id="problem" style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);">
+  <!-- Dark background -->
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0f0a1e 0%,#1a0a3e 55%,#2d1060 100%);"></div>
+  <!-- Subtle orb -->
+  <div style="position:absolute;top:-120px;right:30%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(91,33,182,0.25) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div class="problem-grid" style="position:relative;z-index:2;">
+
+    <!-- LEFT: Problem -->
+    <div class="problem-col">
+      <p style="font-size:11px;font-weight:700;color:#a78bfa;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;">The reality</p>
+      <h2 style="font-size:clamp(24px,2.6vw,34px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:32px;letter-spacing:-0.5px;">Every missed call is a customer choosing your competitor.</h2>
+      <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:36px;max-width:380px;">Most small businesses lose 3 to 4 leads every single day. Not because they don't care. Because they're too busy running the business to answer.</p>
+
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:flex;align-items:flex-start;gap:20px;padding:20px 0;border-top:1px solid rgba(255,255,255,0.07);">
+          <p style="font-size:36px;font-weight:800;color:#c4b5fd;letter-spacing:-1.5px;line-height:1;flex-shrink:0;min-width:72px;">62%</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;padding-top:4px;">of callers won't call back after reaching voicemail. They move on.</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:20px;padding:20px 0;border-top:1px solid rgba(255,255,255,0.07);">
+          <p style="font-size:36px;font-weight:800;color:#c4b5fd;letter-spacing:-1.5px;line-height:1;flex-shrink:0;min-width:72px;">85%</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;padding-top:4px;">of customers choose the first business that responds to them.</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:20px;padding:20px 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
+          <p style="font-size:36px;font-weight:800;color:#c4b5fd;letter-spacing:-1.5px;line-height:1;flex-shrink:0;min-width:72px;">$26K</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;padding-top:4px;">lost per year by the average small business from unanswered calls.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:14px 20px;align-self:flex-start;">
+        <span style="color:#4ade80;font-size:15px;flex-shrink:0;">✓</span>
+        <span style="font-size:13px;font-weight:600;color:#fff;">Your AI partner handles calls, so no lead slips through.</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Solution UI demo -->
+    <div class="problem-col">
+      <p style="font-size:11px;font-weight:700;color:#a78bfa;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;">See it in action</p>
+      <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:24px;line-height:1.4;">Your AI partner. Live on your calls.</p>
+
+      <!-- Hero UI demo cloned -->
+      <div class="ai-demo-wrap" style="max-width:100%;">
+        <div class="ai-demo-card" id="ai-demo-card-2">
+
+          <!-- Step 1: Incoming Call -->
+          <div class="ai-step" id="step2-incoming">
+            <div class="ai-step-header">
+              <div class="ai-step-dot pulsing"></div>
+              <span>Incoming call</span>
+            </div>
+            <div class="ai-caller">
+              <div class="ai-caller-avatar">JM</div>
+              <div>
+                <p class="ai-caller-name">John Miller</p>
+                <p class="ai-caller-num">+1 (989) 693-3770</p>
+              </div>
+              <div class="ai-caller-ring">&#x1F4F1;</div>
+            </div>
+            <div class="ai-pickup-bar">
+              <div class="ai-pickup-fill" id="pickup-fill-2"></div>
+              <span>AI Partner answering...</span>
+            </div>
+          </div>
+
+          <!-- Step 2: Conversation -->
+          <div class="ai-step hidden" id="step2-convo">
+            <div class="ai-step-header">
+              <div class="ai-step-dot green"></div>
+              <span>Live conversation</span>
+              <span class="ai-timer" id="ai-timer-2">0:00</span>
+            </div>
+            <div class="ai-wave-row">
+              <div class="ai-wave-bar"></div><div class="ai-wave-bar"></div><div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div><div class="ai-wave-bar"></div><div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div><div class="ai-wave-bar"></div><div class="ai-wave-bar"></div>
+            </div>
+            <div class="ai-messages" id="ai-messages-2"></div>
+          </div>
+
+          <!-- Step 3: Lead Captured -->
+          <div class="ai-step hidden" id="step2-lead">
+            <div class="ai-step-header">
+              <div class="ai-step-dot green"></div>
+              <span>Lead captured</span>
+            </div>
+            <div class="ai-lead-card">
+              <div class="ai-lead-row"><span class="ai-lead-label">Name</span><span class="ai-lead-val">John Miller</span></div>
+              <div class="ai-lead-row"><span class="ai-lead-label">Phone</span><span class="ai-lead-val">+1 (989) 693-3770</span></div>
+              <div class="ai-lead-row"><span class="ai-lead-label">Service</span><span class="ai-lead-val">AC Repair</span></div>
+              <div class="ai-lead-row"><span class="ai-lead-label">Urgency</span><span class="ai-lead-val urgent">Same day</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="ai-stat-pill">
+          <span class="ai-stat-dot"></span>
+          <span>1,680+</span> calls handled this month
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:14px;text-align:center;letter-spacing:0.3px;">Sounds natural. Fully disclosed when you want.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="howitworks" class="howitworks">
+
+  <!-- Header -->
+  <div style="text-align:center;margin-bottom:56px;">
+    <p style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;">How it works</p>
+    <h2 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-0.5px;color:var(--ink);margin-bottom:8px;">Up and running. No tech knowledge needed.</h2>
+    <p style="font-size:15px;color:var(--ink-light);line-height:1.7;">We handle everything. You just approve and go live.</p>
+  </div>
+
+  <!-- Two col: timeline left, demo right -->
+  <div class="hiw-owner-grid">
+
+    <!-- LEFT: Timeline -->
+    <div style="position:relative;">
+      <div style="position:absolute;left:23px;top:12px;bottom:12px;width:2px;background:linear-gradient(to bottom,var(--blue),#ede9fe);border-radius:2px;"></div>
+
+      <div style="display:flex;gap:28px;align-items:flex-start;margin-bottom:40px;position:relative;">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;z-index:1;box-shadow:0 0 0 4px var(--bg-soft);">1</div>
+        <div style="padding-top:10px;">
+          <p style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;">Tell us about your business</p>
+          <p style="font-size:14px;color:var(--ink-light);line-height:1.65;">Fill in a short intake form — your services, tone, hours. Takes five minutes. We take it from there.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:28px;align-items:flex-start;margin-bottom:40px;position:relative;">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;z-index:1;box-shadow:0 0 0 4px var(--bg-soft);">2</div>
+        <div style="padding-top:10px;">
+          <p style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;">We build and test your agent</p>
+          <p style="font-size:14px;color:var(--ink-light);line-height:1.65;">We script, build, and test your AI partner against real call scenarios. Nothing goes live until you approve it.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:28px;align-items:flex-start;margin-bottom:40px;position:relative;">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;z-index:1;box-shadow:0 0 0 4px var(--bg-soft);">3</div>
+        <div style="padding-top:10px;">
+          <p style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;">Your agent goes live</p>
+          <p style="font-size:14px;color:var(--ink-light);line-height:1.65;">Connected to your number. Calls handled, leads captured, summaries sent straight to your phone — on your terms.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:28px;align-items:flex-start;position:relative;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#3b0764);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;z-index:1;box-shadow:0 0 0 4px var(--bg-soft);">✓</div>
+        <div style="padding-top:10px;">
+          <p style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;">You never miss a lead again</p>
+          <p style="font-size:14px;color:var(--ink-light);line-height:1.65;">On the job, in a meeting, or asleep — your AI partner is working. Every lead counted. Your plan, your coverage.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Owner dashboard demo -->
+    <div>
+      <p style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;">What you see as the owner</p>
+      <p style="font-size:13px;color:var(--ink-light);line-height:1.6;margin-bottom:14px;">Every call your AI partner answers shows up here instantly — lead details, call log, weekly stats. While you sleep, work, or focus on the job.</p>
+      <div id="hiw-owner-demo" style="background:#0f0a1e;border-radius:16px;padding:20px;border:1px solid rgba(91,33,182,0.2);overflow:hidden;"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <p class="section-label">Pricing</p>
+    <h2>Simple, transparent plans.</h2>
+    <p>Set up once. Let your AI partner handle the rest. <em style="color:var(--ink-faint);font-style:italic;">Boring pricing. Exciting results.</em></p>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <p class="plan-name">Starter</p>
+      <p class="plan-desc">Steps in when you can't pick up</p>
+      <p class="plan-tech">Built on enterprise AI</p>
+      <p class="plan-price">$27<span>/mo</span></p>
+      
+      <div class="plan-divider"></div>
+      <div class="plan-features">
+        <div class="plan-feature"><span class="plan-feature-label">Calls handled/month</span><span class="plan-feature-val">Up to 150</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Agent updates</span><span class="plan-feature-val">2/month</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Instant owner alerts</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Call summary log</span><span class="plan-feature-val">✗</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Custom agent script</span><span class="plan-feature-val">✗</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Support</span><span class="plan-feature-val">Standard</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Monthly report</span><span class="plan-feature-val">✓</span></div>
+      </div>
+      <a href="tel:+19896933770" class="plan-cta outline" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">📞 &nbsp;Hear it live</a>
+    </div>
+    <div class="plan popular">
+      <p class="popular-badge">Most Popular</p>
+      <p class="plan-name">Growth</p>
+      <p class="plan-desc">Covers you after hours</p>
+      <p class="plan-tech">Built on enterprise AI</p>
+      <p class="plan-price">$47<span>/mo</span></p>
+      
+      <div class="plan-divider"></div>
+      <div class="plan-features">
+        <div class="plan-feature"><span class="plan-feature-label">Calls handled/month</span><span class="plan-feature-val">Up to 500</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Agent updates</span><span class="plan-feature-val">5/month</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Instant owner alerts</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Call summary log</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Custom agent script</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Support</span><span class="plan-feature-val">Standard</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Monthly report</span><span class="plan-feature-val">✓</span></div>
+      </div>
+      <a href="tel:+19896933770" class="plan-cta filled" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">📞 &nbsp;Hear it live</a>
+    </div>
+    <div class="plan">
+      <p class="plan-name">Enterprise</p>
+      <p class="plan-desc">Full coverage, always on</p>
+      <p class="plan-tech plan-tech-custom">Custom build. Can be fully coded.</p>
+      <p class="plan-price" style="font-size:32px;">Custom<span> pricing</span></p>
+      
+      <div class="plan-divider"></div>
+      <div class="plan-features">
+        <div class="plan-feature"><span class="plan-feature-label">Calls handled/month</span><span class="plan-feature-val">Unlimited</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Agent updates</span><span class="plan-feature-val">Unlimited</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Instant owner alerts</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Call summary log</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Custom agent script</span><span class="plan-feature-val">✓</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Support</span><span class="plan-feature-val">Priority</span></div>
+        <div class="plan-feature"><span class="plan-feature-label">Monthly report</span><span class="plan-feature-val">✓</span></div>
+      </div>
+      <a href="tel:+19896933770" class="plan-cta outline" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">📞 &nbsp;Hear it live</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px;font-size:12px;color:var(--ink-faint);">Setup fee discussed per project. Monthly fee covers management, updates, and reporting.</p>
+</section>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div>
+    <p class="section-label">Proof</p>
+    <h2>Don't take our word for it. Talk to an agent we built.</h2>
+    <p style="margin-top:12px;">Call the number below and hear exactly what your customers will experience. No sign-up. No commitment. Just the agent, live.</p>
+  </div>
+  <div class="demo-box">
+    <div class="demo-inner">
+      <div class="demo-icon">🎙️</div>
+      <p>Live AI Agent Demo</p>
+      <a href="tel:+19896933770" class="demo-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;">📞 &nbsp;Hear it live</a>
+    </div>
+    <p class="demo-note">No sign-up required · Powered by AI</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <p style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">Real results from agents we've built</p>
+  <div style="display:flex;justify-content:center;gap:48px;margin-bottom:40px;">
+    <div style="text-align:center;">
+      <p style="font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1;">1,680+</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;">Calls handled</p>
+    </div>
+    <div style="text-align:center;">
+      <p style="font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1;">900+</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;">Leads qualified</p>
+    </div>
+    <div style="text-align:center;">
+      <p style="font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1;">0</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;">Calls missed</p>
+    </div>
+  </div>
+  <h2>The gap between you<br>and your competition?</h2>
+  <h2 class="faded">Missed calls.</h2>
+  <div class="final-btns">
+    <a href="tel:+19896933770" class="btn-white" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">📞 &nbsp;Hear it live</a>
+    <a href="https://cal.com/boring-agency" target="_blank" class="btn-ghost" style="text-decoration:none;">Book a Demo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section style="padding:60px 64px;border-top:1px solid var(--border);background:var(--bg-soft);border-bottom:1px solid var(--border);">
+  <div style="max-width:640px;margin:0 auto;text-align:center;">
+    <p style="font-size:11px;letter-spacing:1px;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:16px;">Who we are</p>
+    <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:16px;color:var(--ink);">We are a team obsessed with one thing.</h3>
+    <p style="font-size:15px;color:var(--ink-mid);line-height:1.8;">Making sure no business loses a customer to a missed call. Every agent we build is scripted, tested, and live only when it is ready. We handle the setup, the integration, and every update along the way. If something breaks, we fix it. That is the whole deal.</p>
+  </div>
+</section>
+<footer>
+  <div class="footer-brand">
+    <p><span class="logo-dot"></span>The Boring Agency</p>
+    <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6008050c0c0f20140805020f12090e070107050e03194e0109">hello@theboringagency.ai</a></p>
+  </div>
+  <div class="footer-links">
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="#">LinkedIn</a>
+    <a href="https://www.instagram.com/boring.ai.agency" target="_blank">Instagram</a>
+  </div>
+  <p class="footer-tagline">Deliver more. Worry less.</p>
+</footer>
+
+
+<script>
+  const TARGET_CALLS=1680,TARGET_LEADS=900,TARGET_DAYS=7,TARGET_REVENUE=250000,TOTAL_DURATION=2500;
+  let animationStarted=false;
+  function easeOut(t){return 1-Math.pow(1-t,3);}
+  function animateCounters(){
+    if(animationStarted)return;
+    animationStarted=true;
+    const callsEl=document.getElementById('stat-calls');
+    const leadsEl=document.getElementById('stat-leads');
+    const revenueEl=document.getElementById('stat-revenue');
+    const missedEl=document.getElementById('stat-missed');
+    if(!callsEl||!leadsEl||!revenueEl)return;
+    const startTime=performance.now();
+    function tick(now){
+      const elapsed=now-startTime;
+      const globalT=Math.min(elapsed/TOTAL_DURATION,1);
+      callsEl.textContent=Math.round(easeOut(Math.min(elapsed/(TOTAL_DURATION*0.60),1))*TARGET_CALLS).toLocaleString()+'+';
+      leadsEl.textContent=Math.round(easeOut(Math.min(elapsed/(TOTAL_DURATION*0.78),1))*TARGET_LEADS).toLocaleString()+'+';
+      revenueEl.textContent='$'+Math.round(easeOut(Math.min(elapsed/(TOTAL_DURATION*0.72),1))*TARGET_REVENUE).toLocaleString()+'+';
+      if(missedEl) missedEl.textContent='0';
+      if(globalT<1){requestAnimationFrame(tick);}
+      else{
+        callsEl.textContent='1,680+';
+        leadsEl.textContent='900+';
+        revenueEl.textContent='$250K+';
+        if(missedEl) missedEl.textContent='0';
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  const statsEl=document.getElementById('stats-bar');
+  if(statsEl){
+    const observer=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){animateCounters();observer.disconnect();}});
+    },{threshold:0.05,rootMargin:'100px'});
+    observer.observe(statsEl);
+    window.addEventListener('load',function(){
+      const rect=statsEl.getBoundingClientRect();
+      if(rect.top<window.innerHeight+200){animateCounters();}
+    });
+  } else {
+    animateCounters();
+  }
+</script>
+
+
+
+
+<script>
+(function(){
+  // Step 1 — form typing
+  function typeInto(id, text, delay){
+    const el = document.getElementById(id);
+    if(!el) return;
+    let i = 0;
+    setTimeout(() => {
+      const t = setInterval(() => {
+        el.textContent = text.slice(0, ++i);
+        if(i >= text.length) clearInterval(t);
+      }, 60);
+    }, delay);
+  }
+
+  function runStep1(){
+    typeInto('hiw-f1', 'Riverside HVAC', 0);
+    typeInto('hiw-f2', 'HVAC & Air Conditioning', 900);
+    typeInto('hiw-f3', 'AC Repair & Installation', 1800);
+    typeInto('hiw-f4', 'Friendly & Professional', 2700);
+    setTimeout(runStep1, 5000);
+  }
+
+  // Step 2 — builder lines
+  function runStep2(){
+    const lines = ['bl1','bl2','bl3','bl4','bl5','bl6','bl7'];
+    lines.forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.classList.remove('visible');
+    });
+    const approve = document.getElementById('hiw-approve');
+    if(approve) approve.classList.remove('show');
+    lines.forEach((id, i) => {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if(el) el.classList.add('visible');
+      }, i * 400);
+    });
+    setTimeout(() => {
+      if(approve) approve.classList.add('show');
+    }, lines.length * 400 + 400);
+    setTimeout(runStep2, lines.length * 400 + 3000);
+  }
+
+  // Step 3 — calls appearing
+  function runStep3(){
+    ['hc1','hc2','hc3'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.classList.remove('visible');
+    });
+    setTimeout(() => { const e=document.getElementById('hc1'); if(e) e.classList.add('visible'); }, 400);
+    setTimeout(() => { const e=document.getElementById('hc2'); if(e) e.classList.add('visible'); }, 1200);
+    setTimeout(() => { const e=document.getElementById('hc3'); if(e) e.classList.add('visible'); }, 2000);
+    setTimeout(runStep3, 5000);
+  }
+
+  // Step 4 — dashboard counting up
+  function countUp(id, target, prefix, suffix, duration){
+    const el = document.getElementById(id);
+    if(!el) return;
+    let start = 0;
+    const step = target / (duration / 50);
+    const t = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = prefix + Math.round(start).toLocaleString() + suffix;
+      if(start >= target) clearInterval(t);
+    }, 50);
+  }
+
+  function runStep4(){
+    const deal = document.getElementById('hiw-deal');
+    if(deal) deal.classList.remove('show');
+    ['hiw-d1','hiw-d2','hiw-d3','hiw-d4'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.textContent = id === 'hiw-d4' ? '$0' : '0';
+    });
+    setTimeout(() => {
+      countUp('hiw-d1', 43, '', '', 1500);
+      countUp('hiw-d2', 31, '', '', 1500);
+      countUp('hiw-d4', 18400, '$', '', 1800);
+    }, 300);
+    setTimeout(() => {
+      if(deal) deal.classList.add('show');
+    }, 2200);
+    setTimeout(runStep4, 5000);
+  }
+
+  // Use IntersectionObserver to trigger each step when visible
+  function observe(id, cb){
+    const el = document.getElementById(id) || document.querySelector('.hiw-step');
+    if(!el){ cb(); return; }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ cb(); } });
+    }, {threshold: 0.3});
+    obs.observe(el);
+  }
+
+  setTimeout(runStep1, 500);
+  setTimeout(runStep2, 500);
+  setTimeout(runStep3, 500);
+  setTimeout(runStep4, 500);
+})();
+</script>
+<script>
+(function ownerDemo() {
+  const container = document.getElementById('hiw-owner-demo');
+  if (!container) return;
+
+  function insert(html, delay) {
+    setTimeout(() => {
+      container.insertAdjacentHTML('beforeend', html);
+      const el = container.lastElementChild;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      el.style.transition = 'all 0.5s ease';
+      requestAnimationFrame(() => setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 30));
+    }, delay);
+  }
+
+  function run() {
+    container.innerHTML = '';
+
+    // Narration bar
+    insert(`<div style="background:rgba(91,33,182,0.15);border:1px solid rgba(91,33,182,0.3);border-radius:8px;padding:8px 14px;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+      <span style="font-size:11px;">📱</span>
+      <p style="font-size:11px;color:#c4b5fd;font-weight:500;line-height:1.4;">Your AI partner just answered a call. Here's what you see on your phone.</p>
+    </div>`, 0);
+
+    // Header
+    insert(`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <p style="font-size:12px;font-weight:700;color:#fff;">Your dashboard</p>
+      <span style="font-size:10px;background:#14532d30;border:1px solid #16a34a50;color:#4ade80;padding:3px 10px;border-radius:100px;font-weight:600;">● Live</span>
+    </div>`, 200);
+
+    // Notification 1
+    insert(`<div style="background:#1a0f35;border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:18px;">🔔</span>
+      <div style="flex:1;">
+        <p style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px;">New lead — James Miller</p>
+        <p style="font-size:11px;color:#6b7280;">HVAC repair · Phoenix, AZ · Just now</p>
+      </div>
+      <span style="font-size:10px;background:#5B21B620;border:1px solid #5B21B650;color:#c4b5fd;padding:3px 8px;border-radius:6px;font-weight:600;">New</span>
+    </div>`, 800);
+
+    // Notification 2
+    insert(`<div style="background:#1a0f35;border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:18px;">🔔</span>
+      <div style="flex:1;">
+        <p style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px;">New lead — Sarah Reynolds</p>
+        <p style="font-size:11px;color:#6b7280;">Dental cleaning · Austin, TX · 4 min ago</p>
+      </div>
+      <span style="font-size:10px;background:#5B21B620;border:1px solid #5B21B650;color:#c4b5fd;padding:3px 8px;border-radius:6px;font-weight:600;">New</span>
+    </div>`, 1600);
+
+    // Lead log
+    insert(`<div style="background:#1a0f35;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <p style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">📋 Lead log — today</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+        <div><p style="font-size:12px;font-weight:600;color:#fff;">James Miller</p><p style="font-size:11px;color:#6b7280;">HVAC repair</p></div>
+        <span style="font-size:11px;color:#4ade80;font-weight:600;">✓ Qualified</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+        <div><p style="font-size:12px;font-weight:600;color:#fff;">Sarah Reynolds</p><p style="font-size:11px;color:#6b7280;">Dental cleaning</p></div>
+        <span style="font-size:11px;color:#4ade80;font-weight:600;">✓ Qualified</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+        <div><p style="font-size:12px;font-weight:600;color:#fff;">Tom Kowalski</p><p style="font-size:11px;color:#6b7280;">Auto repair quote</p></div>
+        <span style="font-size:11px;color:#4ade80;font-weight:600;">✓ Qualified</span>
+      </div>
+    </div>`, 2600);
+
+    // Weekly summary
+    insert(`<div style="background:linear-gradient(135deg,#1a0f35,#2d1060);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <p style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">📊 This week</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><p style="font-size:22px;font-weight:800;color:#fff;letter-spacing:-1px;">31</p><p style="font-size:11px;color:#6b7280;margin-top:2px;">Calls answered</p></div>
+        <div><p style="font-size:22px;font-weight:800;color:#fff;letter-spacing:-1px;">24</p><p style="font-size:11px;color:#6b7280;margin-top:2px;">Leads qualified</p></div>
+        <div><p style="font-size:22px;font-weight:800;color:#4ade80;letter-spacing:-1px;">0</p><p style="font-size:11px;color:#6b7280;margin-top:2px;">Calls missed</p></div>
+        <div><p style="font-size:22px;font-weight:800;color:#c4b5fd;letter-spacing:-1px;">$6.2K</p><p style="font-size:11px;color:#6b7280;margin-top:2px;">Est. revenue</p></div>
+      </div>
+    </div>`, 3800);
+
+    // Deal closed
+    insert(`<div style="background:linear-gradient(135deg,#5B21B6,#3b0764);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:20px;">💰</span>
+      <div><p style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px;">Deal closed — $2,400</p><p style="font-size:11px;color:rgba(255,255,255,0.6);">Lead captured at 11:42pm · You were asleep</p></div>
+    </div>`, 5200);
+
+    setTimeout(run, 9000);
+  }
+
+  run();
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+// Clone hero animation for solution section
+(function() {
+  const convos = [
+    {agent:"Hi! Thanks for calling. How can I help you today?", user:"Hi, I need a cleaning quote."},
+    {agent:"Happy to help! Can I get your name and best number?", user:"Sarah Johnson, 989-693-3770."},
+    {agent:"Got it! What's the best time for us to reach you?", user:"Anytime after 3pm works."}
+  ];
+  let convoIdx = 0;
+  let timerInterval2;
+
+  function showStep2(id) {
+    ['step2-incoming','step2-convo','step2-lead'].forEach(s => {
+      const el = document.getElementById(s);
+      if (el) el.classList.toggle('hidden', s !== id);
+    });
+  }
+
+  function runDemo2() {
+    clearInterval(timerInterval2);
+    showStep2('step2-incoming');
+    const fill = document.getElementById('pickup-fill-2');
+    if (fill) { fill.style.transform='scaleX(0)'; setTimeout(()=>fill.style.transform='scaleX(1)', 100); }
+
+    setTimeout(() => {
+      showStep2('step2-convo');
+      const msgs = document.getElementById('ai-messages-2');
+      if (msgs) msgs.innerHTML = '';
+      let secs = 0;
+      const timerEl = document.getElementById('ai-timer-2');
+      timerInterval2 = setInterval(() => { secs++; if(timerEl) timerEl.textContent = '0:0'+secs; }, 1000);
+      const c = convos[convoIdx % convos.length]; convoIdx++;
+      function addMsg(text, type, delay) {
+        setTimeout(() => {
+          if (!msgs) return;
+          const m = document.createElement('div');
+          m.className = 'ai-msg ' + type;
+          m.textContent = text;
+          msgs.appendChild(m);
+          requestAnimationFrame(() => m.classList.add('visible'));
+        }, delay);
+      }
+      addMsg(c.agent,'agent',400);
+      addMsg(c.user,'user',1400);
+    }, 2000);
+
+    setTimeout(() => {
+      clearInterval(timerInterval2);
+      showStep2('step2-lead');
+    }, 5500);
+
+    setTimeout(runDemo2, 9000);
+  }
+
+  if (document.getElementById('step2-incoming')) runDemo2();
+})();
+}); // end DOMContentLoaded
+
+</script>
+
+
+<!-- ==============================
+     PRIVACY POLICY PAGE
+============================== -->
+<div id="page-privacy" style="display:none;">
+  <div class="legal-section" style="max-width:760px;margin:0 auto;padding:60px 24px 80px;">
+    <h1 style="font-size:32px;font-weight:800;color:#111827;margin-bottom:8px;">Privacy Policy</h1>
+    <p style="font-size:13px;color:#6B7280;margin-bottom:48px;">Last updated: March 2026 &nbsp;&middot;&nbsp; Effective immediately</p>
+
+    <div style="background:#EDE9FE;border-left:4px solid #5B21B6;padding:16px 20px;border-radius:6px;margin-bottom:40px;">
+      <p style="font-size:14px;color:#111827;margin:0;line-height:1.7;"><strong>The short version:</strong> We collect only what we need to run your AI voice agent and communicate with you. We don&rsquo;t sell your data. We don&rsquo;t share it with anyone except the tools required to deliver our service. You can ask us to delete your data at any time.</p>
+    </div>
+
+    <p style="font-size:13px;color:#6B7280;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;padding:12px 16px;margin-bottom:32px;">By visiting our website or becoming a client of The Boring Agency, you acknowledge that you have read and agree to this Privacy Policy. If you do not agree, please discontinue use of our website and services.</p>
+    <h2>1. Who We Are</h2>
+    <p>The Boring Agency (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is an AI voice agent service provider. We build and manage AI-powered phone agents for local service businesses. Our contact email is <a href="mailto:hello@theboringagency.ai">hello@theboringagency.ai</a>.</p>
+    <p>This Privacy Policy applies to all visitors to our website (theboringagency.ai) and all clients who use our services, regardless of location.</p>
+
+    <h2>2. What Information We Collect</h2>
+    <p>We collect information in two ways:</p>
+    <ul>
+      <li><strong>Information you give us directly:</strong> Your name, business name, email address, phone number, and business details provided during onboarding or via our contact forms.</li>
+      <li><strong>Information collected through your AI voice agent:</strong> Call recordings, call transcripts, caller names, phone numbers, and any information your callers share during interactions with your agent.</li>
+      <li><strong>Technical information:</strong> Basic usage data such as website visits, demo call logs, and form submissions. Our website may use standard cookies and analytics tools to understand how visitors use the site. You can disable cookies in your browser settings.</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Build, configure, and maintain your AI voice agent</li>
+      <li>Send you call summaries, lead notifications, and monthly reports</li>
+      <li>Communicate with you about your account, billing, and service updates</li>
+      <li>Improve the quality and accuracy of your agent over time</li>
+      <li>Comply with legal obligations</li>
+    </ul>
+    <p>We do not use your data for advertising purposes. We do not sell your data to third parties.</p>
+
+    <h2>4. Call Recording &amp; Caller Data</h2>
+    <p>Your AI voice agent may record and transcribe calls in order to deliver lead summaries and call logs to you. By using our service, you are responsible for ensuring that your callers are notified of call recording in accordance with the laws applicable in your jurisdiction (e.g. two-party consent states in the US).</p>
+    <p>Caller data &mdash; including phone numbers and any information shared during calls &mdash; is stored securely and shared only with you (the business owner). We do not contact your callers directly or use their data for any purpose beyond delivering your agreed service.</p>
+    <p>If you are a caller whose data was captured through an agent we built, you may contact us at <a href="mailto:hello@theboringagency.ai">hello@theboringagency.ai</a> to request access to or deletion of your data.</p>
+
+    <h2>5. Third-Party Services We Use</h2>
+    <p>To deliver our service, we use third-party tools including AI voice platforms, call routing providers, workflow automation tools, scheduling software, and cloud storage. We only share the minimum data necessary with these providers for your service to function. Each provider is governed by their own privacy policy and data processing terms.</p>
+
+    <h2>6. Data Retention</h2>
+    <p>We retain your data for as long as your account is active. Call recordings and transcripts are retained for 90 days by default unless you request a different arrangement in writing.</p>
+    <p>If you cancel your service, we will delete your business data (scripts, FAQs, configurations, call logs) within 30 days of receiving a written deletion request. We may retain minimal records as required by applicable law or legitimate business purposes (e.g. billing records).</p>
+
+    <h2>7. Your Rights</h2>
+    <p>You have the right to access, correct, or delete your personal data at any time. To exercise any of these rights, email us at <a href="mailto:hello@theboringagency.ai">hello@theboringagency.ai</a>. We will respond to all valid requests within 30 days.</p>
+    <p><strong>California residents (CCPA):</strong> You have the right to know what personal data we collect, request deletion of your data, and opt out of any sale of your data (we do not sell data). To exercise these rights, contact us at the email above.</p>
+    <p><strong>EEA/UK residents (GDPR):</strong> If you are located in the European Economic Area or United Kingdom, you have additional rights including the right to data portability and the right to lodge a complaint with your local supervisory authority. Our lawful basis for processing your data is the performance of our contract with you and our legitimate business interests.</p>
+
+    <h2>8. Security</h2>
+    <p>We take reasonable precautions to protect your data including encrypted data transmission, access-controlled storage, and limited staff access. No system is 100% secure and we cannot guarantee absolute security. In the event of a data breach that affects your personal data, we will notify you as required by applicable law.</p>
+
+    <h2>9. Children</h2>
+    <p>Our services are intended for business owners and are not directed at individuals under the age of 18. We do not knowingly collect personal data from minors.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will update the &ldquo;Last updated&rdquo; date at the top of this page. For material changes, we will notify active clients by email at least 14 days before the changes take effect. Minor updates (such as clarifications) may take effect immediately upon posting.</p>
+
+    <h2>11. Contact Us</h2>
+    <p>Questions? Email us at <a href="mailto:hello@theboringagency.ai">hello@theboringagency.ai</a>.</p>
+  </div>
+</div>
+
+<div id="page-terms" style="display:none;">
+  <div class="legal-section" style="max-width:760px;margin:0 auto;padding:60px 24px 80px;">
+    <h1 style="font-size:32px;font-weight:800;color:#111827;margin-bottom:8px;">Terms of Service</h1>
+    <p style="font-size:13px;color:#6B7280;margin-bottom:48px;">Last updated: March 2026 &nbsp;&middot;&nbsp; Effective immediately</p>
+
+    <div style="background:#EDE9FE;border-left:4px solid #5B21B6;padding:16px 20px;border-radius:6px;margin-bottom:40px;">
+      <p style="font-size:14px;color:#111827;margin:0;line-height:1.7;"><strong>The short version:</strong> You pay us to build and manage an AI voice agent for your business. We build it properly, you use it responsibly. Either party can end the arrangement with notice. We&rsquo;re not liable for things outside our control.</p>
+    </div>
+
+    <p style="font-size:13px;color:#6B7280;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;padding:12px 16px;margin-bottom:32px;">By visiting our website, booking a demo, or engaging The Boring Agency for any service, you acknowledge that you have read, understood, and agree to these Terms of Service. If you do not agree, please discontinue use of our website and services.</p>
+    <h2>1. Agreement</h2>
+    <p>By engaging The Boring Agency (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) for any service &mdash; including demos, onboarding, agent builds, or ongoing subscriptions &mdash; you (&ldquo;Client&rdquo;, &ldquo;you&rdquo;) agree to these Terms of Service. You must be at least 18 years old and have the legal authority to enter into this agreement on behalf of your business.</p>
+
+    <h2>2. Services</h2>
+    <p>The Boring Agency provides AI voice agent setup, configuration, and management services for local service businesses. This includes building and configuring your AI voice agent, connecting your agent to your business phone number, delivering call summaries and reports, and ongoing agent updates per your subscription plan.</p>
+
+    <h2>3. Payment Terms</h2>
+    <ul>
+      <li><strong>Setup fee:</strong> 50% due upon project commencement. Remaining 50% due upon delivery of agent credentials and go-live confirmation.</li>
+      <li><strong>Monthly subscription:</strong> Billed monthly in advance on the same date each month.</li>
+      <li><strong>Late payments:</strong> Accounts more than 7 days overdue may result in service suspension without further notice.</li>
+      <li><strong>Chargebacks:</strong> You agree not to initiate chargebacks for work that has been delivered and approved. Billing disputes must be raised in writing within 7 days of the relevant charge.</li>
+    </ul>
+    <p>All prices are in USD unless otherwise agreed in writing. Setup fees are non-refundable once work has commenced. No refunds are issued for the current billing period upon cancellation.</p>
+
+    <h2>4. Client Responsibilities</h2>
+    <p>You agree to:</p>
+    <ul>
+      <li>Provide accurate and complete business information during onboarding</li>
+      <li>Respond to review requests and communications within 10 business days</li>
+      <li>Notify callers of call recording where required by applicable law</li>
+      <li>Use the agent only for lawful business purposes</li>
+      <li>Notify us promptly of any material changes to your business that may affect agent accuracy</li>
+    </ul>
+
+    <h2>5. Intellectual Property</h2>
+    <p>Once your setup fee is fully paid, you own the agent configuration, scripts, and credentials delivered to you. The Boring Agency retains ownership of internal tools, templates, methodologies, and proprietary systems used to build your agent. You may not resell or sublicense the agent configuration to any third party without our prior written consent.</p>
+
+    <h2>6. Call Recording Compliance</h2>
+    <p>You are solely responsible for ensuring your use of an AI voice agent complies with applicable laws in your jurisdiction, including laws relating to call recording consent, automated calling systems, and AI disclosure requirements. The Boring Agency is not liable for any legal action, fines, or penalties arising from your non-compliant use of the service. We recommend consulting a qualified attorney regarding your specific compliance obligations before deploying the agent.</p>
+
+    <h2>7. Cancellation &amp; Termination</h2>
+    <ul>
+      <li><strong>By you:</strong> Cancel at any time with 14 days&rsquo; written notice to <a href="mailto:hello@theboringagency.ai">hello@theboringagency.ai</a>. No refunds for the current billing period.</li>
+      <li><strong>By us:</strong> We may terminate with 14 days&rsquo; notice for any reason, or immediately for material breach (including non-payment beyond 14 days, unlawful use, or abusive conduct).</li>
+      <li><strong>Upon termination:</strong> Agent credentials delivered to you within 7 business days. All confidentiality obligations survive termination.</li>
+    </ul>
+
+    <h2>8. Disclaimer of Warranties</h2>
+    <p>The Boring Agency warrants only that it will perform services in a professional manner. This is the sole warranty provided.</p>
+    <p>THE SERVICE IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; WITHOUT WARRANTY OF ANY KIND. THE BORING AGENCY EXPRESSLY DISCLAIMS ALL IMPLIED WARRANTIES INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR THAT ANY SPECIFIC BUSINESS OUTCOME WILL BE ACHIEVED.</p>
+
+    <h2>9. Limitation of Liability</h2>
+    <p>THE BORING AGENCY DOES NOT GUARANTEE SPECIFIC BUSINESS OUTCOMES. TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY IN ANY DISPUTE IS LIMITED TO THE LESSER OF: (A) FEES ACTUALLY PAID IN THE 30 DAYS PRECEDING THE CLAIM, OR (B) USD $500. WE ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES OF ANY KIND.</p>
+    <p>We are not liable for interruptions caused by third-party platforms or events outside our reasonable control. No individual owner, employee, or contractor of The Boring Agency has any personal liability to you under these terms.</p>
+
+    <h2>10. Confidentiality</h2>
+    <p>Both parties agree to keep confidential any non-public business information shared during the engagement &mdash; including scripts, pricing, call data, and business strategies. This obligation survives termination of this agreement.</p>
+
+    <h2>11. Dispute Resolution &amp; Governing Law</h2>
+    <p>These Terms are governed by the laws of the State of Delaware, United States, without regard to conflict of law principles. In the event of any dispute, the parties will first attempt resolution through good-faith negotiation for 30 days. If unresolved, disputes shall be submitted to binding arbitration under AAA rules, seated in Delaware, conducted remotely. Any claim must be brought within 6 months of the date the claimant became aware of the relevant event. Claims not brought within this period are permanently barred.</p>
+
+    <h2>12. Severability</h2>
+    <p>If any provision of these Terms is found to be unenforceable by a court of competent jurisdiction, that provision will be modified to the minimum extent necessary to make it enforceable, and the remaining provisions will continue in full force and effect.</p>
+
+    <h2>13. Changes to These Terms</h2>
+    <p>We will notify active clients by email at least 14 days before material changes to these Terms take effect. Minor clarifications may be posted without prior notice. Your continued use of our services after the effective date of any changes constitutes your acceptance of the updated Terms.</p>
+
+    <h2>14. Contact</h2>
+    <p>Questions? Email us at <a href="mailto:hello@theboringagency.ai">hello@theboringagency.ai</a>.</p>
+  </div>
+
+</div>
+
+<style>
+.legal-section h2 { font-size:20px; font-weight:700; color:var(--ink); margin:40px 0 14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.legal-section p { font-size:15px; color:var(--ink-mid); line-height:1.8; margin-bottom:14px; }
+.legal-section ul { margin:0 0 14px 20px; }
+.legal-section ul li { font-size:15px; color:var(--ink-mid); line-height:1.8; margin-bottom:8px; }
+.legal-section a { color:var(--blue); text-decoration:none; font-weight:500; }
+.legal-section a:hover { text-decoration:underline; }
+#page-privacy h1, #page-terms h1 { font-family:'Inter',sans-serif; }
+</style>
+
+<script>
+// ── Simple page router ──
+(function(){
+  // Collect all main-site elements (everything except legal pages, scripts, styles, and consent banner)
+  const mainEls = Array.from(document.body.children).filter(el =>
+    el.id !== 'page-privacy' &&
+    el.id !== 'page-terms' &&
+    el.id !== 'consent-banner' &&
+    el.tagName !== 'SCRIPT' &&
+    el.tagName !== 'STYLE'
+  );
+
+  function showPage(page) {
+    const privacy = document.getElementById('page-privacy');
+    const terms   = document.getElementById('page-terms');
+    privacy.style.display = 'none';
+    terms.style.display   = 'none';
+    mainEls.forEach(el => el.style.display = '');
+
+    if (page === 'privacy') {
+      mainEls.forEach(el => {
+        if (!el.tagName || el.tagName.toLowerCase() !== 'nav') el.style.display = 'none';
+      });
+      privacy.style.display = 'block';
+      window.scrollTo(0,0);
+    } else if (page === 'terms') {
+      mainEls.forEach(el => {
+        if (!el.tagName || el.tagName.toLowerCase() !== 'nav') el.style.display = 'none';
+      });
+      terms.style.display = 'block';
+      window.scrollTo(0,0);
+    }
+  }
+
+  // Expose globally so inline onclick can reach it
+  window.showPage = showPage;
+
+  // Wire up footer links
+  document.querySelectorAll('a[href="#privacy"], a[data-page="privacy"]').forEach(a => {
+    a.addEventListener('click', function(e){ e.preventDefault(); showPage('privacy'); });
+  });
+  document.querySelectorAll('a[href="#terms"], a[data-page="terms"]').forEach(a => {
+    a.addEventListener('click', function(e){ e.preventDefault(); showPage('terms'); });
+  });
+
+  // Logo click returns to home
+  document.querySelectorAll('a[href="#home"], .logo-link, nav a[href="#"]').forEach(a => {
+    a.addEventListener('click', function(e){
+      const pp = document.getElementById('page-privacy');
+      const pt = document.getElementById('page-terms');
+      if ((pp && pp.style.display === 'block') || (pt && pt.style.display === 'block')) {
+        e.preventDefault();
+        pp.style.display = 'none';
+        pt.style.display = 'none';
+        mainEls.forEach(el => el.style.display = '');
+        window.scrollTo(0,0);
+      }
+    });
+  });
+})();
+</script>
+
+<!-- AI CHAT WIDGET -->
+<style>
+#tba-chat-wrap{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:'Inter',sans-serif;}
+#tba-avatar-btn{width:60px;height:60px;border-radius:50%;background:#5B21B6;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #ede9fe;position:relative;opacity:0;transform:scale(0.8);transition:opacity 0.4s ease,transform 0.4s ease;}
+#tba-avatar-btn.visible{opacity:1;transform:scale(1);}
+#tba-pulse{position:absolute;inset:-6px;border-radius:50%;border:2px solid #5B21B6;animation:tbaPulse 2.2s ease-out infinite;pointer-events:none;}
+@keyframes tbaPulse{0%{transform:scale(1);opacity:0.5;}100%{transform:scale(1.55);opacity:0;}}
+#tba-window{width:320px;background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,0.15);border:1px solid #e5e7eb;display:none;flex-direction:column;overflow:hidden;max-height:480px;}
+#tba-window.open{display:flex;}
+#tba-header{background:#5B21B6;padding:14px 16px;display:flex;align-items:center;gap:10px;}
+#tba-header svg{flex-shrink:0;}
+#tba-header-text p{font-size:13px;font-weight:700;color:#fff;margin:0;}
+#tba-header-text span{font-size:11px;color:rgba(255,255,255,0.65);}
+#tba-close{margin-left:auto;background:none;border:none;color:#fff;cursor:pointer;font-size:16px;line-height:1;padding:0;}
+#tba-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;}
+.tba-msg{max-width:85%;font-size:13px;line-height:1.55;padding:9px 12px;border-radius:12px;}
+.tba-msg.agent{background:#f3f0ff;color:#3b0764;border-radius:4px 12px 12px 12px;}
+.tba-msg.user{background:#5B21B6;color:#fff;border-radius:12px 4px 12px 12px;align-self:flex-end;}
+.tba-msg.typing{background:#f3f0ff;color:#9ca3af;font-style:italic;}
+#tba-input-row{padding:12px;border-top:1px solid #e5e7eb;display:flex;gap:8px;}
+#tba-input{flex:1;border:1px solid #d1d5db;border-radius:20px;padding:8px 14px;font-size:13px;font-family:'Inter',sans-serif;outline:none;color:#111;}
+#tba-input:focus{border-color:#5B21B6;}
+#tba-send{background:#5B21B6;border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+</style>
+
+<div id="tba-chat-wrap">
+  <!-- Chat window -->
+  <div id="tba-window">
+    <div id="tba-header">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="13" r="9" fill="#f9c57a"/>
+        <path d="M7 13 C7 7 25 7 25 13 L25 10 C25 4 7 4 7 10 Z" fill="#3b1f0f"/>
+        <circle cx="12.5" cy="12" r="1.4" fill="#3b1f0f"/>
+        <circle cx="19.5" cy="12" r="1.4" fill="#3b1f0f"/>
+        <circle cx="13.1" cy="11.4" r="0.5" fill="white"/>
+        <circle cx="20.1" cy="11.4" r="0.5" fill="white"/>
+        <path d="M12 15.5 Q16 19 20 15.5" stroke="#3b1f0f" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="10.5" cy="15" r="2" fill="#f4a5a5" opacity="0.5"/>
+        <circle cx="21.5" cy="15" r="2" fill="#f4a5a5" opacity="0.5"/>
+        <path d="M9 26 C9 21 23 21 23 26 L23 32 L9 32 Z" fill="#4c1d95"/>
+        <path d="M13 21 L16 24 L19 21" stroke="white" stroke-width="1" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div id="tba-header-text">
+        <p>The Boring Agency</p>
+        <span>Ask me anything</span>
+      </div>
+      <button id="tba-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div id="tba-messages"></div>
+    <div id="tba-input-row">
+      <input id="tba-input" type="text" placeholder="Ask about pricing, how it works..." />
+      <button id="tba-send" onclick="sendMsg()">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Avatar button -->
+  <button id="tba-avatar-btn" onclick="toggleChat()" title="Chat with us">
+    <div id="tba-pulse"></div>
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="13" r="9" fill="#f9c57a"/>
+      <path d="M7 13 C7 7 25 7 25 13 L25 10 C25 4 7 4 7 10 Z" fill="#3b1f0f"/>
+      <circle cx="12.5" cy="12" r="1.4" fill="#3b1f0f"/>
+      <circle cx="19.5" cy="12" r="1.4" fill="#3b1f0f"/>
+      <circle cx="13.1" cy="11.4" r="0.5" fill="white"/>
+      <circle cx="20.1" cy="11.4" r="0.5" fill="white"/>
+      <path d="M12 15.5 Q16 19 20 15.5" stroke="#3b1f0f" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <circle cx="10.5" cy="15" r="2" fill="#f4a5a5" opacity="0.5"/>
+      <circle cx="21.5" cy="15" r="2" fill="#f4a5a5" opacity="0.5"/>
+      <path d="M9 26 C9 21 23 21 23 26 L23 32 L9 32 Z" fill="#4c1d95"/>
+      <path d="M13 21 L16 24 L19 21" stroke="white" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  const QA = [
+    {
+      k: ['price','pricing','cost','how much','charge','plan','plans','starter','growth','enterprise','monthly'],
+      a: "We have 3 plans: Starter at $27/mo (up to 150 calls), Growth at $47/mo (up to 500 calls), and Enterprise at custom pricing for unlimited calls. All plans include instant owner alerts and monthly reports."
+    },
+    {
+      k: ['how','work','works','setup','set up','process','start','begin','get started','steps'],
+      a: "It's fully done-for-you. You fill in a short intake form about your business, we build and test your AI agent, and once you approve it we go live. No tech knowledge needed on your end."
+    },
+    {
+      k: ['how long','time','days','weeks','quick','fast','ready','launch','live'],
+      a: "Most agents are live within 3–5 business days from when you complete the intake form. We handle everything — scripting, building, testing, and setup."
+    },
+    {
+      k: ['what','do','does','agent','ai','voice','call','calls','answer','handle','qualify','lead','leads'],
+      a: "Your AI partner handles incoming calls, qualifies leads by asking the right questions, and sends you an instant summary after every call — name, number, what they need, and urgency."
+    },
+    {
+      k: ['industry','industries','business','type','hvac','cleaning','dental','plumbing','service','local'],
+      a: "We work with any local service business — home cleaning, HVAC, plumbing, dental, landscaping, pest control, salons, and more. If your phone rings and you miss calls, we can help."
+    },
+    {
+      k: ['contract','commit','commitment','lock','cancel','month','monthly','annual'],
+      a: "No long-term contracts. Plans are month-to-month and you can cancel anytime. Setup is a one-time fee discussed per project."
+    },
+    {
+      k: ['real','human','know','ai','detect','natural','sound','voice'],
+      a: "The agent sounds natural and conversational. You choose whether to disclose it's AI — some clients do, some don't. Either way it handles calls professionally."
+    },
+    {
+      k: ['demo','try','test','hear','listen','sample','example','speak','call'],
+      a: "You can hear a live demo right now — call +1 (989) 693-3770 and experience the agent firsthand. Or book a walkthrough at cal.com/boring-agency."
+    },
+    {
+      k: ['number','phone','twilio','existing','my number','forward','forwarding'],
+      a: "We connect the agent to your existing business number via call forwarding, or we can set up a new number for you. No changes needed on your end."
+    },
+    {
+      k: ['notify','notification','alert','sms','text','email','owner','me','update'],
+      a: "You get an instant notification after every call — lead name, phone number, what they need, and a full call summary. Delivered straight to your phone."
+    },
+    {
+      k: ['update','change','edit','script','modify','adjust','tweak'],
+      a: "Starter includes 2 agent updates per month, Growth includes 5, and Enterprise has unlimited updates. We handle all changes for you."
+    },
+    {
+      k: ['who','company','team','about','boring','agency','founded'],
+      a: "The Boring Agency is a done-for-you AI voice agent agency. We're obsessed with one thing — making sure no business loses a customer to a missed call."
+    },
+    {
+      k: ['contact','email','reach','talk','speak','human'],
+      a: "Reach us at hello@theboringagency.ai, call +1 (989) 693-3770, or book a demo at cal.com/boring-agency. We usually respond within a few hours."
+    }
+  ];
+
+  function getReply(msg) {
+    const lower = msg.toLowerCase();
+    for (const item of QA) {
+      if (item.k.some(k => lower.includes(k))) return item.a;
+    }
+    return "Great question — book a quick demo and we'll walk you through it personally. 👉 cal.com/boring-agency or call +1 (989) 693-3770";
+  }
+
+  let chatOpen = false;
+  let greeted = false;
+
+  window.toggleChat = function(){
+    const win = document.getElementById('tba-window');
+    chatOpen = !chatOpen;
+    win.classList.toggle('open', chatOpen);
+    if(chatOpen && !greeted){
+      greeted = true;
+      setTimeout(()=> addMsg('agent', "Hey! 👋 I can answer questions about pricing, how it works, setup, and more. What's on your mind?"), 300);
+    }
+    if(chatOpen) document.getElementById('tba-input').focus();
+  };
+
+  window.sendMsg = function(){
+    const input = document.getElementById('tba-input');
+    const text = input.value.trim();
+    if(!text) return;
+    input.value = '';
+    addMsg('user', text);
+    const typingEl = addMsg('typing', 'Typing...');
+    setTimeout(()=>{
+      typingEl.remove();
+      addMsg('agent', getReply(text));
+    }, 600);
+  };
+
+  function addMsg(type, text){
+    const msgs = document.getElementById('tba-messages');
+    const el = document.createElement('div');
+    el.className = 'tba-msg ' + type;
+    el.textContent = text;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+
+  document.getElementById('tba-input').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') window.sendMsg();
+  });
+
+  setTimeout(()=>{
+    document.getElementById('tba-avatar-btn').classList.add('visible');
+  }, 3000);
+})();
+</script>
+
+</body>
+</html>
